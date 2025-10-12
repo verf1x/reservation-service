@@ -141,19 +141,20 @@ namespace ReservationService.Infrastructure.Postgres.Migrations
                         .HasColumnName("id");
 
                     b.Property<int>("RowNumber")
-                        .HasColumnType("integer");
+                        .HasColumnType("integer")
+                        .HasColumnName("row_number");
 
                     b.Property<int>("SeatNumber")
-                        .HasColumnType("integer");
+                        .HasColumnType("integer")
+                        .HasColumnName("seat_number");
 
-                    b.Property<Guid>("VenueId")
-                        .HasColumnType("uuid")
-                        .HasColumnName("venue_id");
+                    b.Property<Guid>("venue_id")
+                        .HasColumnType("uuid");
 
                     b.HasKey("Id")
                         .HasName("pk_seats");
 
-                    b.HasIndex("VenueId");
+                    b.HasIndex("venue_id");
 
                     b.ToTable("seats", (string)null);
                 });
@@ -161,7 +162,8 @@ namespace ReservationService.Infrastructure.Postgres.Migrations
             modelBuilder.Entity("ReservationService.Domain.Venues.Venue", b =>
                 {
                     b.Property<Guid>("Id")
-                        .HasColumnType("uuid");
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
 
                     b.Property<int>("SeatsLimit")
                         .HasColumnType("integer");
@@ -288,11 +290,13 @@ namespace ReservationService.Infrastructure.Postgres.Migrations
 
             modelBuilder.Entity("ReservationService.Domain.Venues.Seat", b =>
                 {
-                    b.HasOne("ReservationService.Domain.Venues.Venue", null)
+                    b.HasOne("ReservationService.Domain.Venues.Venue", "Venue")
                         .WithMany("Seats")
-                        .HasForeignKey("VenueId")
+                        .HasForeignKey("venue_id")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("Venue");
                 });
 
             modelBuilder.Entity("ReservationService.Domain.Events.Event", b =>

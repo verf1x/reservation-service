@@ -1,4 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging;
+using ReservationService.Application;
 using ReservationService.Domain.Venues;
 
 namespace ReservationService.Infrastructure.Postgres;
@@ -17,6 +19,9 @@ public class ReservationServiceDbContext : DbContext
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
         optionsBuilder.UseNpgsql(_connectionString);
+        optionsBuilder.EnableDetailedErrors();
+        optionsBuilder.EnableSensitiveDataLogging();
+        optionsBuilder.UseLoggerFactory(LoggerFactory.Create(builder => builder.AddConsole()));
     }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
