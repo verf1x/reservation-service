@@ -34,7 +34,7 @@ public class EfCoreVenuesRepository : IVenuesRepository
             _logger.LogError(ex, "Failed to add venue with ID {VenueId}", venue.Id.Value);
             
             return Error.Failure(
-                "value.insert",
+                "venue.insert",
                 "An error occurred while adding the venue to the database.");
         }
     }
