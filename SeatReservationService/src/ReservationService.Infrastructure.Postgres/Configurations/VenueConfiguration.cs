@@ -14,7 +14,8 @@ public class VenueConfiguration : IEntityTypeConfiguration<Venue>
         builder.HasKey(v => v.Id).HasName("pk_venues");
 
         builder.Property(v => v.Id)
-            .HasConversion(v => v.Value, id => new VenueId(id));
+            .HasConversion(v => v.Value, id => new VenueId(id))
+            .HasColumnName("id");;
 
         builder.ComplexProperty(v => v.Name, nb =>
         {
@@ -30,8 +31,8 @@ public class VenueConfiguration : IEntityTypeConfiguration<Venue>
         });
 
         builder.HasMany(v => v.Seats)
-            .WithOne()
-            .HasForeignKey(s => s.VenueId)
+            .WithOne(s => s.Venue)
+            .HasForeignKey("venue_id")
             .IsRequired()
             .OnDelete(DeleteBehavior.Cascade);
     }

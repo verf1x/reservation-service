@@ -11,6 +11,10 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ReservationService.Domain",
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ReservationService.Infrastructure.Postgres", "src\ReservationService.Infrastructure.Postgres\ReservationService.Infrastructure.Postgres.csproj", "{0E678575-C9C8-4102-893E-2B75BE3ABFA5}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ReservationService.Contracts", "src\ReservationService.Contracts\ReservationService.Contracts.csproj", "{5209D631-0117-4A0F-A41F-16C651EF6166}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ReservationService.Application", "src\ReservationService.Application\ReservationService.Application.csproj", "{32B45122-0C9D-48F0-9C20-DB3977AABBA5}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -32,10 +36,20 @@ Global
 		{0E678575-C9C8-4102-893E-2B75BE3ABFA5}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{0E678575-C9C8-4102-893E-2B75BE3ABFA5}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{0E678575-C9C8-4102-893E-2B75BE3ABFA5}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5209D631-0117-4A0F-A41F-16C651EF6166}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5209D631-0117-4A0F-A41F-16C651EF6166}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5209D631-0117-4A0F-A41F-16C651EF6166}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5209D631-0117-4A0F-A41F-16C651EF6166}.Release|Any CPU.Build.0 = Release|Any CPU
+		{32B45122-0C9D-48F0-9C20-DB3977AABBA5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{32B45122-0C9D-48F0-9C20-DB3977AABBA5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{32B45122-0C9D-48F0-9C20-DB3977AABBA5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{32B45122-0C9D-48F0-9C20-DB3977AABBA5}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
 		{E0E4A60A-FC5A-4E31-A40B-926F05DA4057} = {FC1873A9-A615-4D31-989A-D7970120BB4B}
 		{4DF518F2-CC88-4478-B05F-213A432624C4} = {FC1873A9-A615-4D31-989A-D7970120BB4B}
 		{0E678575-C9C8-4102-893E-2B75BE3ABFA5} = {FC1873A9-A615-4D31-989A-D7970120BB4B}
+		{5209D631-0117-4A0F-A41F-16C651EF6166} = {FC1873A9-A615-4D31-989A-D7970120BB4B}
+		{32B45122-0C9D-48F0-9C20-DB3977AABBA5} = {FC1873A9-A615-4D31-989A-D7970120BB4B}
 	EndGlobalSection
 EndGlobal
