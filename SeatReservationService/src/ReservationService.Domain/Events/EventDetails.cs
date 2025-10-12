@@ -8,7 +8,7 @@ public class EventDetails
         Description = description;
     }
 
-    public Guid EventId { get; } = Guid.Empty;
+    public EventId EventId { get; } = null!;
 
     public int Capacity { get; private set; }
 

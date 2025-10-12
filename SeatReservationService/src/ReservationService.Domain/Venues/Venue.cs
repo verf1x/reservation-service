@@ -1,22 +1,30 @@
 using CSharpFunctionalExtensions;
+using ReservationService.Domain.ValueObjects;
 
 namespace ReservationService.Domain.Venues;
 
+public record VenueId(Guid Value);
+
 public class Venue
 {
-    private readonly List<Seat> _seats;
+    private readonly List<Seat> _seats = [];
 
-    public Venue(Guid id, string name, int seatsLimit, IEnumerable<Seat> seats)
+    public Venue(VenueId id, VenueName name, int seatsLimit, IEnumerable<Seat> seats)
     {
         Id = id;
         Name = name;
         SeatsLimit = seatsLimit;
-        _seats = seats.ToList();
+        _seats = [.. seats];
     }
 
-    public Guid Id { get; }
+    // EF Core
+    private Venue()
+    {
+    }
 
-    public string Name { get; private set; }
+    public VenueId Id { get; } = null!;
+
+    public VenueName Name { get; private set; } = null!;
 
     public int SeatsLimit { get; private set; }
 
