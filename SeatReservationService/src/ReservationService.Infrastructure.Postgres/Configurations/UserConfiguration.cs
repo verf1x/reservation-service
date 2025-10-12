@@ -22,7 +22,7 @@ public class UserConfiguration : IEntityTypeConfiguration<User>
             db.OwnsMany(d => d.Socials, sb =>
             {
                 sb.Property(s => s.Name).IsRequired().HasMaxLength(LengthConstants.Length500).HasColumnName("name");
-                sb.Property(s => s.Url).IsRequired().HasMaxLength(LengthConstants.Length500).HasColumnName("url"); ;
+                sb.Property(s => s.Url).IsRequired().HasMaxLength(LengthConstants.Length500).HasColumnName("url");
             });
 
             db.Property(d => d.Description).HasMaxLength(LengthConstants.Length500).HasColumnName("description");
