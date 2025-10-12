@@ -15,10 +15,5 @@ public class ReservationConfiguration : IEntityTypeConfiguration<Reservation>
         builder.Property(e => e.Id)
             .HasConversion(e => e.Value, id => new ReservationId(id));
 
-        // builder.HasMany(r => r.Seats)
-        //     .WithOne()
-        //     .HasForeignKey("reservation_id")
-        //     .IsRequired()
-        //     .OnDelete(DeleteBehavior.Cascade);
     }
 }
