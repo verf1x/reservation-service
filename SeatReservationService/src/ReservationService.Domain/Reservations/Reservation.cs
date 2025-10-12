@@ -1,10 +1,14 @@
+using ReservationService.Domain.Venues;
+
 namespace ReservationService.Domain.Reservations;
+
+public record ReservationId(Guid Value);
 
 public class Reservation
 {
-	private readonly List<ReservationSeat> _reservedSeats;
+	private readonly List<ReservationSeat> _reservedSeats = [];
 
-	public Reservation(Guid id, Guid eventId, Guid userId, IEnumerable<Guid> seatIds)
+	public Reservation(ReservationId id, Guid eventId, Guid userId, IEnumerable<Guid> seatIds)
 	{
 		Id = id;
 		EventId = eventId;
@@ -13,13 +17,18 @@ public class Reservation
 		CreatedAt = DateTime.UtcNow;
 
 		var reservedSeats = seatIds
-		  .Select(seatId => new ReservationSeat(Guid.NewGuid(), this, seatId))
+		  .Select(seatId => new ReservationSeat(new ReservationSeatId(Guid.NewGuid()), this, new SeatId(seatId)))
 		  .ToList();
 
 		_reservedSeats = reservedSeats;
 	}
 
-	public Guid Id { get; private set; }
+	// EF Core
+	private Reservation()
+	{
+	}
+
+	public ReservationId Id { get; private set; } = null!;
 
 	public Guid EventId { get; private set; }
 

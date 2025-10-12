@@ -2,16 +2,25 @@ using CSharpFunctionalExtensions;
 
 namespace ReservationService.Domain.Venues;
 
+public record SeatId(Guid Value);
+
 public class Seat
 {
-    public Seat(Guid id, int rowNumber, int seatNumber)
+    public Seat(SeatId id, int rowNumber, int seatNumber)
     {
         Id = id;
         RowNumber = rowNumber;
         SeatNumber = seatNumber;
     }
 
-    public Guid Id { get; }
+    // EF Core
+    private Seat()
+    {
+    }
+
+    public SeatId Id { get; } = null!;
+
+    public VenueId VenueId { get; private set; } = null!;
 
     public int RowNumber { get; private set; }
 
@@ -25,6 +34,6 @@ public class Seat
               "Row number and seat number must be greater than zero",
               null);
 
-        return new Seat(Guid.NewGuid(), rowNumber, seatNumber);
+        return new Seat(new SeatId(Guid.NewGuid()), rowNumber, seatNumber);
     }
 }

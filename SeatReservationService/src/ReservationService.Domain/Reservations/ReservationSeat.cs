@@ -1,8 +1,12 @@
+using ReservationService.Domain.Venues;
+
 namespace ReservationService.Domain.Reservations;
+
+public record ReservationSeatId(Guid Value);
 
 public class ReservationSeat
 {
-    public ReservationSeat(Guid id, Reservation reservation, Guid seatId)
+    public ReservationSeat(ReservationSeatId id, Reservation reservation, SeatId seatId)
     {
         Id = id;
         Reservation = reservation;
@@ -10,11 +14,16 @@ public class ReservationSeat
         ReservedAt = DateTime.UtcNow;
     }
 
-    public Guid Id { get; }
+    // EF Core
+    private ReservationSeat()
+    {
+    }
 
-    public Reservation Reservation { get; private set; }
+    public ReservationSeatId Id { get; } = null!;
 
-    public Guid SeatId { get; private set; }
+    public Reservation Reservation { get; private set; } = null!;
+
+    public SeatId SeatId { get; private set; } = null!;
 
     public DateTime ReservedAt { get; }
 }
