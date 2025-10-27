@@ -14,6 +14,21 @@ public class VenueName : ComparableValueObject
 
     public string Prefix { get; }
 
+    public static Result<VenueName, Error> CreateWithoutPrefix(string name)
+    {
+        if (string.IsNullOrWhiteSpace(name))
+            return Error.Validation(
+                "venue.name.or.prefix",
+                "Venue name and prefix cannot be empty", null);
+    
+        if (name.Length > LengthConstants.Length50)
+            return Error.Validation(
+                "venue.prefix",
+                $"Venue prefix cannot be longer than {LengthConstants.Length50} characters", null);
+    
+        return new VenueName(name, string.Empty);
+    }
+    
     public static Result<VenueName, Error> Create(string name, string prefix)
     {
         if (string.IsNullOrWhiteSpace(prefix) || string.IsNullOrWhiteSpace(name))

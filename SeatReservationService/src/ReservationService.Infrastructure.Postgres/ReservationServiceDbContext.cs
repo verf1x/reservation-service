@@ -1,6 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
-using ReservationService.Application;
 using ReservationService.Domain.Venues;
 
 namespace ReservationService.Infrastructure.Postgres;
@@ -15,6 +14,8 @@ public class ReservationServiceDbContext : DbContext
     }
 
     public DbSet<Venue> Venues => Set<Venue>();
+
+    public DbSet<Seat> Seats => Set<Seat>();
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {

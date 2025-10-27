@@ -1,11 +1,12 @@
 ﻿using CSharpFunctionalExtensions;
 using ReservationService.Application.Database;
+using ReservationService.Contracts;
 using ReservationService.Domain;
 using ReservationService.Domain.Venues;
 
-namespace ReservationService.Application;
+namespace ReservationService.Application.Venues;
 
-public class CreateVenueHandler
+public sealed class CreateVenueHandler
 {
     private readonly IVenuesRepository _venuesRepository;
 
