@@ -8,14 +8,14 @@ using ReservationService.Domain.Venues;
 
 namespace ReservationService.Infrastructure.Postgres.Repositories;
 
-public class EfCoreVenuesRepository : IVenuesRepository
+public class VenuesRepository : IVenuesRepository
 {
     private readonly ReservationServiceDbContext _dbContext;
-    private readonly ILogger<EfCoreVenuesRepository> _logger;
+    private readonly ILogger<VenuesRepository> _logger;
 
-    public EfCoreVenuesRepository(
+    public VenuesRepository(
         ReservationServiceDbContext dbContext,
-        ILogger<EfCoreVenuesRepository> logger)
+        ILogger<VenuesRepository> logger)
     {
         _dbContext = dbContext;
         _logger = logger;
@@ -35,7 +35,7 @@ public class EfCoreVenuesRepository : IVenuesRepository
 
         return venue;
     }
-    
+
     public async Task<Result<Venue, Error>> GetByIdWithSeatsAsync(VenueId venueId, CancellationToken cancellationToken)
     {
         var venue = await _dbContext.Venues
@@ -67,11 +67,7 @@ public class EfCoreVenuesRepository : IVenuesRepository
 
         await _dbContext.SaveChangesAsync(cancellationToken);
     }
-
-    public async Task SaveChangesAsync(CancellationToken cancellationToken)
-    {
-        await _dbContext.SaveChangesAsync(cancellationToken);
-    }
+    
 
     public async Task<Result<Guid, Error>> AddAsync(Venue venue, CancellationToken cancellationToken)
     {
@@ -100,8 +96,7 @@ public class EfCoreVenuesRepository : IVenuesRepository
             .Where(v => v.Id == venueId)
             .ExecuteUpdateAsync(
                 setter => setter
-                    .SetProperty(v => v.Name.Name, venueName.Name)
-                    .SetProperty(v => v.SeatsLimit, 100),
+                    .SetProperty(v => v.Name.Name, venueName.Name),
                 cancellationToken);
 
         return venueId.Value;
@@ -116,8 +111,7 @@ public class EfCoreVenuesRepository : IVenuesRepository
             .Where(v => v.Name.Prefix.StartsWith(prefix))
             .ExecuteUpdateAsync(
                 setter => setter
-                    .SetProperty(v => v.Name.Name, venueName.Name)
-                    .SetProperty(v => v.SeatsLimit, 100),
+                    .SetProperty(v => v.Name.Name, venueName.Name),
                 cancellationToken);
 
         return UnitResult.Success<Error>();
@@ -127,9 +121,13 @@ public class EfCoreVenuesRepository : IVenuesRepository
         VenueId venueId,
         CancellationToken cancellationToken)
     {
+        var transaction = await _dbContext.Database.BeginTransactionAsync(cancellationToken);
+
         await _dbContext.Seats
             .Where(s => s.Venue.Id == venueId)
             .ExecuteDeleteAsync(cancellationToken);
+
+        await transaction.CommitAsync(cancellationToken);
 
         return UnitResult.Success<Error>();
     }
