@@ -13,10 +13,8 @@ public interface IVenuesRepository
 
     Task<IReadOnlyList<Venue>> GetByPrefixAsync(string prefix, CancellationToken cancellationToken);
 
-    Task SaveChangesAsync(CancellationToken cancellationToken);
-
     // Task UpdateAsync(Venue venue, CancellationToken cancellationToken);
-    
+
     Task<Result<Guid, Error>> AddAsync(Venue venue, CancellationToken cancellationToken);
 
     Task<Result<Guid, Error>> UpdateVenueNameAsync(
@@ -32,6 +30,6 @@ public interface IVenuesRepository
     Task<UnitResult<Error>> DeleteSeatsByVenueIdAsync(
         VenueId venueId,
         CancellationToken cancellationToken);
-    
+
     Task<UnitResult<Error>> AddSeatsAsync(IEnumerable<Seat> seats, CancellationToken cancellationToken);
 }

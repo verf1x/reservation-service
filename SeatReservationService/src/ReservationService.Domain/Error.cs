@@ -1,3 +1,5 @@
+using CSharpFunctionalExtensions;
+
 namespace ReservationService.Domain;
 
 public record Error

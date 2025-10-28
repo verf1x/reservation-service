@@ -9,10 +9,14 @@ namespace ReservationService.Application.Venues;
 public sealed class UpdateVenueNameHandler
 {
     private readonly IVenuesRepository _venuesRepository;
+    private readonly ITransactionManager _transactionManager;
 
-    public UpdateVenueNameHandler(IVenuesRepository venuesRepository)
+    public UpdateVenueNameHandler(
+        IVenuesRepository venuesRepository,
+        ITransactionManager transactionManager)
     {
         _venuesRepository = venuesRepository;
+        _transactionManager = transactionManager;
     }
 
     public async Task<Result<Guid, Error>> HandleAsync(
@@ -27,7 +31,7 @@ public sealed class UpdateVenueNameHandler
 
         venue.UpdateName(request.Name);
 
-        await _venuesRepository.SaveChangesAsync(cancellationToken);
+        await _transactionManager.SaveChangesAsync(cancellationToken);
 
         return venueId.Value;
     }
