@@ -1,4 +1,7 @@
 using ReservationService.Application.Database;
+using ReservationService.Application.Events;
+using ReservationService.Application.Reservations;
+using ReservationService.Application.Seats;
 using ReservationService.Application.Venues;
 using ReservationService.Infrastructure.Postgres;
 using ReservationService.Infrastructure.Postgres.Database;
@@ -17,11 +20,15 @@ builder.Services.AddScoped<ITransactionManager, TransactionManager>();
 
 // builder.Services.AddScoped<IVenuesRepository, NpgSqlVenuesRepository>();
 builder.Services.AddScoped<IVenuesRepository, VenuesRepository>();
+builder.Services.AddScoped<IEventsRepository, EventsRepository>();
+builder.Services.AddScoped<IReservationsRepository, ReservationsRepository>();
+builder.Services.AddScoped<ISeatsRepository, SeatsRepository>();
 
 builder.Services.AddScoped<CreateVenueHandler>();
 builder.Services.AddScoped<UpdateVenueNameHandler>();
 builder.Services.AddScoped<UpdateVenueNameByPrefixHandler>();
 builder.Services.AddScoped<UpdateVenueNameHandler>();
+builder.Services.AddScoped<ReserveHandler>();
 
 var app = builder.Build();
 

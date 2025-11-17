@@ -1,7 +1,7 @@
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 using ReservationService.Domain.Events;
 
-namespace ReservationService.Infrastructure.Postgres.Configurations;
+namespace ReservationService.Infrastructure.Postgres.Converters;
 
 public class EventInfoConverter : ValueConverter<IEventInfo, string>
 {
