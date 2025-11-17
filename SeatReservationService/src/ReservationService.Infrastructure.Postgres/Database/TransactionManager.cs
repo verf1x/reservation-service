@@ -1,4 +1,6 @@
-﻿using CSharpFunctionalExtensions;
+﻿using System.Data;
+using CSharpFunctionalExtensions;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 using ReservationService.Application.Database;
 using ReservationService.Domain;
@@ -20,17 +22,20 @@ public class TransactionManager : ITransactionManager
         _logger = logger;
         _loggerFactory = loggerFactory;
     }
-    
-    public async Task<Result<ITransactionScope, Error>> BeginTransactionAsync(CancellationToken cancellationToken)
+    public async Task<Result<ITransactionScope, Error>> BeginTransactionAsync(
+        CancellationToken cancellationToken = default,
+        IsolationLevel? isolationLevel = null)
     {
         try
         {
-            var transaction = await _dbContext.Database.BeginTransactionAsync(cancellationToken);
-            
+            var transaction = await _dbContext.Database.BeginTransactionAsync(
+                isolationLevel ?? IsolationLevel.ReadCommitted,
+                cancellationToken);
+
             var logger = _loggerFactory.CreateLogger<EfCoreTransaction>();
-        
+
             var transactionScope = new EfCoreTransaction(transaction, logger);
-        
+
             return transactionScope;
         }
         catch (Exception ex)

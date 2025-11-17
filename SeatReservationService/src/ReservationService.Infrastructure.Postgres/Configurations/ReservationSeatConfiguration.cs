@@ -30,6 +30,18 @@ public class ReservationSeatConfiguration : IEntityTypeConfiguration<Reservation
             .OnDelete(DeleteBehavior.Cascade);
 
         builder.Property(v => v.SeatId)
-            .HasColumnName("seat_id");
+            .HasColumnName("seat_id")
+            .IsRequired();
+
+        builder.Property(v => v.EventId)
+            .HasColumnName("event_id")
+            .IsRequired();
+
+        builder.HasIndex(rs => new
+            {
+                rs.EventId,
+                rs.SeatId
+            })
+            .IsUnique();
     }
 }

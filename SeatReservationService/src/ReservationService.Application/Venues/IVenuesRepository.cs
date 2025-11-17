@@ -3,7 +3,7 @@ using ReservationService.Domain;
 using ReservationService.Domain.ValueObjects;
 using ReservationService.Domain.Venues;
 
-namespace ReservationService.Application.Database;
+namespace ReservationService.Application.Venues;
 
 public interface IVenuesRepository
 {

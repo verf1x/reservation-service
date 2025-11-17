@@ -6,7 +6,6 @@ public record Error
 {
     private const string Separator = "||";
 
-
     private Error(string code, string message, ErrorType type, string? invalidField = null)
     {
         Code = code;
@@ -23,7 +22,7 @@ public record Error
 
     public string? InvalidField { get; }
 
-    public static Error Validation(string code, string message, string? invalidField) =>
+    public static Error Validation(string code, string message, string? invalidField = null) =>
       new(code, message, ErrorType.Validation, invalidField);
 
     public static Error NotFound(string code, string message) => new(code, message, ErrorType.NotFound);

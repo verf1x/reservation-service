@@ -2,6 +2,7 @@ using CSharpFunctionalExtensions;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 using ReservationService.Application.Database;
+using ReservationService.Application.Venues;
 using ReservationService.Domain;
 using ReservationService.Domain.ValueObjects;
 using ReservationService.Domain.Venues;

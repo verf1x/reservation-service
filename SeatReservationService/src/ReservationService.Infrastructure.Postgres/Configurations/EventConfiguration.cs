@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using ReservationService.Domain.Events;
 using ReservationService.Domain.Venues;
+using ReservationService.Infrastructure.Postgres.Converters;
 
 namespace ReservationService.Infrastructure.Postgres.Configurations;
 
