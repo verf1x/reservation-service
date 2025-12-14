@@ -51,7 +51,7 @@ public class ReserveHandler
 
         var eventId = new EventId(request.EventId);
 
-        var (_, isFailure, @event, error) = await _eventsRepository.GetByIdAsync(eventId, cancellationToken);
+        var (_, isFailure, @event, error) = await _eventsRepository.GetByIdWithLockAsync(eventId, cancellationToken);
         if (isFailure)
         {
             transactionScope.Rollback();

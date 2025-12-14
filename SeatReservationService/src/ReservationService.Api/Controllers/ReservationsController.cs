@@ -21,4 +21,18 @@ public class ReservationsController : ControllerBase
 
         return Ok(result.Value);
     }
+    
+    [HttpPost]
+    public async Task<IActionResult> ReserveAdjacentAsync(
+        [FromBody] ReserveAdjacentSeatsRequest request,
+        [FromServices] ReserveAdjacentSeatsHandler handler,
+        CancellationToken cancellationToken)
+    {
+        var result = await handler.HandleAsync(request, cancellationToken);
+
+        if (result.IsFailure)
+            return BadRequest(result.Error.Message);
+
+        return Ok(result.Value);
+    }
 }

@@ -21,6 +21,8 @@ public class ReservationServiceDbContext : DbContext
 
     public DbSet<Reservation> Reservations => Set<Reservation>();
     
+    public DbSet<ReservationSeat> ReservationSeats => Set<ReservationSeat>();
+    
     public DbSet<Event> Events => Set<Event>();
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
