@@ -18,7 +18,7 @@ namespace ReservationService.Infrastructure.Postgres.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "9.0.9")
+                .HasAnnotation("ProductVersion", "10.0.1")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
@@ -194,7 +194,7 @@ namespace ReservationService.Infrastructure.Postgres.Migrations
                     b.Property<int>("SeatsLimit")
                         .HasColumnType("integer");
 
-                    b.ComplexProperty<Dictionary<string, object>>("Name", "ReservationService.Domain.Venues.Venue.Name#VenueName", b1 =>
+                    b.ComplexProperty(typeof(Dictionary<string, object>), "Name", "ReservationService.Domain.Venues.Venue.Name#VenueName", b1 =>
                         {
                             b1.IsRequired();
 
@@ -256,18 +256,14 @@ namespace ReservationService.Infrastructure.Postgres.Migrations
                 {
                     b.OwnsOne("ReservationService.Domain.Details", "Details", b1 =>
                         {
-                            b1.Property<Guid>("UserId")
-                                .HasColumnType("uuid");
+                            b1.Property<Guid>("UserId");
 
                             b1.Property<string>("Description")
                                 .IsRequired()
-                                .HasMaxLength(500)
-                                .HasColumnType("character varying(500)")
-                                .HasColumnName("description");
+                                .HasMaxLength(500);
 
                             b1.Property<string>("FIO")
-                                .IsRequired()
-                                .HasColumnType("text");
+                                .IsRequired();
 
                             b1.HasKey("UserId");
 
@@ -280,24 +276,18 @@ namespace ReservationService.Infrastructure.Postgres.Migrations
 
                             b1.OwnsMany("ReservationService.Domain.SocialNetwork", "Socials", b2 =>
                                 {
-                                    b2.Property<Guid>("DetailsUserId")
-                                        .HasColumnType("uuid");
+                                    b2.Property<Guid>("DetailsUserId");
 
                                     b2.Property<int>("__synthesizedOrdinal")
-                                        .ValueGeneratedOnAdd()
-                                        .HasColumnType("integer");
+                                        .ValueGeneratedOnAdd();
 
                                     b2.Property<string>("Name")
                                         .IsRequired()
-                                        .HasMaxLength(500)
-                                        .HasColumnType("character varying(500)")
-                                        .HasColumnName("name");
+                                        .HasMaxLength(500);
 
                                     b2.Property<string>("Url")
                                         .IsRequired()
-                                        .HasMaxLength(500)
-                                        .HasColumnType("character varying(500)")
-                                        .HasColumnName("url");
+                                        .HasMaxLength(500);
 
                                     b2.HasKey("DetailsUserId", "__synthesizedOrdinal");
 

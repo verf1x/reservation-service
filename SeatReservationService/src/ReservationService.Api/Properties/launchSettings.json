@@ -8,7 +8,8 @@
       "applicationUrl": "http://localhost:5171",
       "environmentVariables": {
         "ASPNETCORE_ENVIRONMENT": "Development"
-      }
+      },
+      "commandLineArgs": "--seeding"
     },
     "https": {
       "commandName": "Project",

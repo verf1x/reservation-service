@@ -6,6 +6,7 @@ using ReservationService.Application.Venues;
 using ReservationService.Infrastructure.Postgres;
 using ReservationService.Infrastructure.Postgres.Database;
 using ReservationService.Infrastructure.Postgres.Repositories;
+using ReservationService.Infrastructure.Postgres.Seeding;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -29,6 +30,9 @@ builder.Services.AddScoped<UpdateVenueNameHandler>();
 builder.Services.AddScoped<UpdateVenueNameByPrefixHandler>();
 builder.Services.AddScoped<UpdateVenueNameHandler>();
 builder.Services.AddScoped<ReserveHandler>();
+builder.Services.AddScoped<ReserveAdjacentSeatsHandler>();
+
+builder.Services.AddScoped<ISeeder, ReservationSeeder>();
 
 var app = builder.Build();
 
@@ -36,6 +40,11 @@ if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
     app.UseSwaggerUI(options => options.SwaggerEndpoint("/openapi/v1.json", "Reservation Service API"));
+
+    if (args.Contains("--seeding"))
+    {
+        await app.Services.RunSeeding();
+    }
 }
 
 app.MapControllers();
