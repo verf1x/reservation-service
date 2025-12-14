@@ -6,5 +6,5 @@ namespace ReservationService.Application.Events;
 
 public interface IEventsRepository
 {
-    Task<Result<Event, Error>> GetByIdAsync(EventId eventId, CancellationToken cancellationToken);
+    Task<Result<Event, Error>> GetByIdWithLockAsync(EventId eventId, CancellationToken cancellationToken);
 }

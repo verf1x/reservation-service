@@ -19,14 +19,15 @@ public class EventsRepository : IEventsRepository
         _logger = logger;
     }
 
-    public async Task<Result<Event, Error>> GetByIdAsync(EventId eventId, CancellationToken cancellationToken)
+    public async Task<Result<Event, Error>> GetByIdWithLockAsync(EventId eventId, CancellationToken cancellationToken)
     {
         var @event = await _dbContext.Events
+            .FromSql($"SELECT * FROM events WHERE \"Id\" = {eventId.Value} FOR UPDATE")
             .Include(e => e.Details)
-            .FirstOrDefaultAsync(e => e.Id == eventId, cancellationToken);
+            .FirstOrDefaultAsync(cancellationToken);
 
         if (@event is null)
-            return Error.Failure("event.not.found", $"Event with ID {eventId.Value} not found.");
+            return Error.NotFound("event.not.found", $"Event with ID {eventId.Value} not found.");
 
         return @event;
     }
