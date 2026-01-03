@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using ReservationService.Application.Venues;
 using ReservationService.Contracts;
+using ReservationService.Contracts.Venues;
 
 namespace ReservationService.Api.Controllers;
 

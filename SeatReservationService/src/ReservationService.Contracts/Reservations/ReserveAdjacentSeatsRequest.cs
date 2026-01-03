@@ -1,4 +1,4 @@
-﻿namespace ReservationService.Contracts;
+﻿namespace ReservationService.Contracts.Reservations;
 
 public record ReserveAdjacentSeatsRequest(
     Guid EventId,

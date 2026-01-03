@@ -3,6 +3,7 @@ using ReservationService.Application.Database;
 using ReservationService.Application.Events;
 using ReservationService.Application.Seats;
 using ReservationService.Contracts;
+using ReservationService.Contracts.Reservations;
 using ReservationService.Domain;
 using ReservationService.Domain.Events;
 using ReservationService.Domain.Reservations;

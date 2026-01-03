@@ -1,3 +1,3 @@
-﻿namespace ReservationService.Contracts;
+﻿namespace ReservationService.Contracts.Reservations;
 
 public record ReserveRequest(Guid EventId, Guid UserId, IEnumerable<Guid> SeatIds);
