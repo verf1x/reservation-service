@@ -1,6 +1,7 @@
 ﻿using CSharpFunctionalExtensions;
 using ReservationService.Application.Database;
 using ReservationService.Contracts;
+using ReservationService.Contracts.Venues;
 using ReservationService.Domain;
 using ReservationService.Domain.Venues;
 

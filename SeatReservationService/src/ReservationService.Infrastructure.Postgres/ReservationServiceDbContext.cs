@@ -1,12 +1,13 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
+using ReservationService.Application;
 using ReservationService.Domain.Events;
 using ReservationService.Domain.Reservations;
 using ReservationService.Domain.Venues;
 
 namespace ReservationService.Infrastructure.Postgres;
 
-public class ReservationServiceDbContext : DbContext
+public class ReservationServiceDbContext : DbContext, IReadDbContext
 {
     private readonly string _connectionString;
 
@@ -20,10 +21,12 @@ public class ReservationServiceDbContext : DbContext
     public DbSet<Seat> Seats => Set<Seat>();
 
     public DbSet<Reservation> Reservations => Set<Reservation>();
-    
+
     public DbSet<ReservationSeat> ReservationSeats => Set<ReservationSeat>();
-    
+
     public DbSet<Event> Events => Set<Event>();
+    
+    public IQueryable<Event> EventsRead => Events.AsNoTracking();
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {

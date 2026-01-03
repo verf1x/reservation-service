@@ -1,3 +1,3 @@
-﻿namespace ReservationService.Contracts;
+﻿namespace ReservationService.Contracts.Venues;
 
 public record UpdateVenueNameRequest(Guid Id, string Name);

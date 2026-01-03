@@ -1,5 +1,7 @@
+using ReservationService.Application;
 using ReservationService.Application.Database;
 using ReservationService.Application.Events;
+using ReservationService.Application.Events.Queries;
 using ReservationService.Application.Reservations;
 using ReservationService.Application.Seats;
 using ReservationService.Application.Venues;
@@ -14,6 +16,9 @@ builder.Services.AddOpenApi();
 builder.Services.AddControllers();
 
 builder.Services.AddScoped(_ =>
+    new ReservationServiceDbContext(builder.Configuration.GetConnectionString("ReservationServiceDb")!));
+
+builder.Services.AddScoped<IReadDbContext, ReservationServiceDbContext>(_ =>
     new ReservationServiceDbContext(builder.Configuration.GetConnectionString("ReservationServiceDb")!));
 
 builder.Services.AddSingleton<IDbConnectionFactory, NpgSqlConnectionFactory>();
@@ -31,6 +36,7 @@ builder.Services.AddScoped<UpdateVenueNameByPrefixHandler>();
 builder.Services.AddScoped<UpdateVenueNameHandler>();
 builder.Services.AddScoped<ReserveHandler>();
 builder.Services.AddScoped<ReserveAdjacentSeatsHandler>();
+builder.Services.AddScoped<GetEventByIdHandler>();
 
 builder.Services.AddScoped<ISeeder, ReservationSeeder>();
 

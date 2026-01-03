@@ -12,12 +12,17 @@ public class EventConfiguration : IEntityTypeConfiguration<Event>
     {
         builder.ToTable("events");
 
-        builder.HasKey(e => e.Id).HasName("pk_events");
+        builder.HasKey(e => e.Id)
+            .HasName("pk_events");
 
         builder.Property(e => e.Id)
             .HasConversion(e => e.Value, id => new EventId(id));
 
-        builder.HasOne<Venue>().WithMany().HasForeignKey(e => e.VenueId).IsRequired().OnDelete(DeleteBehavior.Cascade);
+        builder.HasOne<Venue>()
+            .WithMany()
+            .HasForeignKey(e => e.VenueId)
+            .IsRequired()
+            .OnDelete(DeleteBehavior.Cascade);
 
         builder.Property(e => e.VenueId)
             .HasColumnName("venue_id");

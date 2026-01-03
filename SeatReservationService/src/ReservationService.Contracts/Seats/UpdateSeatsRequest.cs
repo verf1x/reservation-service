@@ -1,3 +1,3 @@
-﻿namespace ReservationService.Application.Venues;
+﻿namespace ReservationService.Contracts.Seats;
 
 public record UpdateSeatsRequest(int RowNumber, int SeatNumber);
