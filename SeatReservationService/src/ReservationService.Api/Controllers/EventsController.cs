@@ -1,5 +1,7 @@
-﻿using Microsoft.AspNetCore.Mvc;
-using ReservationService.Application.Events;
+﻿using System.Diagnostics;
+using Microsoft.AspNetCore.Mvc;
+using Npgsql;
+using ReservationService.Application.Database;
 using ReservationService.Application.Events.Queries;
 using ReservationService.Contracts.Events;
 
@@ -13,6 +15,17 @@ public class EventsController : ControllerBase
     public async Task<ActionResult<GetEventDto>> GetByIdAsync(
         [FromRoute] Guid eventId,
         [FromServices] GetEventByIdHandler handler,
+        CancellationToken cancellationToken)
+    {
+        var result = await handler.HandleAsync(new GetEventByIdRequest(eventId), cancellationToken);
+
+        return Ok(result);
+    }
+    
+    [HttpGet("/{eventId:guid}/dapper")]
+    public async Task<ActionResult<GetEventDto>> GetByIdDapperAsync(
+        [FromRoute] Guid eventId,
+        [FromServices] GetEventByIdHandlerDapper handler,
         CancellationToken cancellationToken)
     {
         var result = await handler.HandleAsync(new GetEventByIdRequest(eventId), cancellationToken);

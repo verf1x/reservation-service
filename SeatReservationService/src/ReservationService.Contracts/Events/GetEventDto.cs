@@ -1,4 +1,6 @@
-﻿namespace ReservationService.Contracts.Events;
+﻿using ReservationService.Contracts.Seats;
+
+namespace ReservationService.Contracts.Events;
 
 public record GetEventDto
 {
@@ -16,7 +18,7 @@ public record GetEventDto
 
     public string Type { get; init; } = string.Empty;
 
-    public DateTime EventDate { get; init; }
+    public DateTime Date { get; init; }
 
     public DateTime StartDate { get; init; }
 
@@ -25,4 +27,6 @@ public record GetEventDto
     public string Status { get; init; } = string.Empty;
 
     public string Info { get; init; } = string.Empty;
+
+    public List<AvailableSeatDto> Seats { get; init; } = [];
 }

@@ -17,12 +17,20 @@ public class ReservationServiceDbContext : DbContext, IReadDbContext
     }
 
     public DbSet<Venue> Venues => Set<Venue>();
+    
+    public IQueryable<Venue> VenuesRead => Venues.AsNoTracking();
 
     public DbSet<Seat> Seats => Set<Seat>();
-
+    
+    public IQueryable<Seat> SeatsRead => Seats.AsNoTracking();
+    
     public DbSet<Reservation> Reservations => Set<Reservation>();
+    
+    public IQueryable<Reservation> ReservationsRead => Reservations.AsNoTracking();
 
     public DbSet<ReservationSeat> ReservationSeats => Set<ReservationSeat>();
+
+    public IQueryable<ReservationSeat> ReservationSeatsRead => ReservationSeats.AsNoTracking();
 
     public DbSet<Event> Events => Set<Event>();
     
