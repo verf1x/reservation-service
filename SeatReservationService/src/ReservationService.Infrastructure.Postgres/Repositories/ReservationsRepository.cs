@@ -38,12 +38,12 @@ public class ReservationsRepository : IReservationsRepository
 
     public async Task<bool> AnySeatsAlreadyReservedAsync(
         Guid eventId,
-        IEnumerable<SeatId> seatIds,
+        IEnumerable<Guid> seatIds,
         CancellationToken cancellationToken)
     {
         var hasReservedSeats = await _dbContext.Reservations
             .Where(r => r.EventId == eventId)
-            .Where(r => r.Seats.Any(rs => seatIds.Contains(rs.SeatId)))
+            .Where(r => r.Seats.Any(rs => seatIds.Contains(rs.SeatId.Value)))
             .AnyAsync(cancellationToken);
 
         return hasReservedSeats;
@@ -54,7 +54,7 @@ public class ReservationsRepository : IReservationsRepository
         CancellationToken cancellationToken)
     {
         await _dbContext.Database.ExecuteSqlAsync(
-            $"SELECT Capacity FROM event_details WHERE event_id = {eventId} FOR UPDATE",
+            $"""SELECT "Capacity" FROM events_details WHERE event_id = {eventId} FOR UPDATE""",
             cancellationToken);
 
         return await _dbContext.Reservations

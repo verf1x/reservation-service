@@ -2,6 +2,7 @@ using System.Data;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
 using Npgsql;
+using ReservationService.Application.Database;
 
 namespace ReservationService.Infrastructure.Postgres.Database;
 
@@ -11,7 +12,8 @@ public class NpgSqlConnectionFactory : IDisposable, IAsyncDisposable, IDbConnect
 
     public NpgSqlConnectionFactory(IConfiguration configuration)
     {
-        var dataSourceBuilder = new NpgsqlDataSourceBuilder(configuration["ReservationServiceDb"]!);
+        var connectionString = configuration.GetConnectionString("ReservationServiceDb")!;
+        var dataSourceBuilder = new NpgsqlDataSourceBuilder(connectionString);
         dataSourceBuilder
             .UseLoggerFactory(LoggerFactory.Create(builder => builder.AddConsole()));
 

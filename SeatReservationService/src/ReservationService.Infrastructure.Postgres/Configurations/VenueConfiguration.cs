@@ -15,7 +15,7 @@ public class VenueConfiguration : IEntityTypeConfiguration<Venue>
 
         builder.Property(v => v.Id)
             .HasConversion(v => v.Value, id => new VenueId(id))
-            .HasColumnName("id");;
+            .HasColumnName("id");
 
         builder.ComplexProperty(v => v.Name, nb =>
         {

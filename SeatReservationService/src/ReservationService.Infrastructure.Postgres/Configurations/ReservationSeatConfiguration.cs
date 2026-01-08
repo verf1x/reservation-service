@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using ReservationService.Domain.Events;
 using ReservationService.Domain.Reservations;
 using ReservationService.Domain.Venues;
 
@@ -29,11 +30,13 @@ public class ReservationSeatConfiguration : IEntityTypeConfiguration<Reservation
             .IsRequired()
             .OnDelete(DeleteBehavior.Cascade);
 
-        builder.Property(v => v.SeatId)
+        builder.Property(rs => rs.SeatId)
+            .HasConversion(sid => sid.Value, id => new SeatId(id))
             .HasColumnName("seat_id")
             .IsRequired();
 
-        builder.Property(v => v.EventId)
+        builder.Property(rs => rs.EventId)
+            .HasConversion(eid => eid.Value, id => new EventId(id))
             .HasColumnName("event_id")
             .IsRequired();
 

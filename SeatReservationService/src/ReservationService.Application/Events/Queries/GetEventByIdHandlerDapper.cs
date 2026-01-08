@@ -1,0 +1,102 @@
+﻿using Dapper;
+using ReservationService.Application.Database;
+using ReservationService.Contracts.Events;
+using ReservationService.Contracts.Seats;
+
+namespace ReservationService.Application.Events.Queries;
+
+public class GetEventByIdHandlerDapper
+{
+    private readonly IDbConnectionFactory _dbConnectionFactory;
+
+    public GetEventByIdHandlerDapper(IDbConnectionFactory dbConnectionFactory)
+    {
+        _dbConnectionFactory = dbConnectionFactory;
+    }
+
+    // public async Task<GetEventDto?> HandleAsync(GetEventByIdRequest query, CancellationToken cancellationToken)
+    // {
+    //     var connection = await _dbConnectionFactory.CreateConnectionAsync(cancellationToken);
+    //
+    //     GetEventDto? eventDto = null;
+    //
+    //     var events = await connection.QueryAsync<GetEventDto, AvailableSeatDto, GetEventDto>(
+    //         """
+    //         SELECT e."Id",
+    //                e.venue_id,
+    //                e."Name",
+    //                e."Date",
+    //                e."Info",
+    //                e."type",
+    //                e."EndDate",
+    //                e."StartDate",
+    //                e."Status",
+    //                ed."Capacity",
+    //                ed."Description",
+    //                s."id",
+    //                s."venue_id",
+    //                s."row_number",
+    //                s."seat_number"
+    //         FROM events e 
+    //         JOIN events_details ed ON ed.event_id = e."Id" 
+    //         JOIN seats s ON e.venue_id = s.venue_id
+    //         WHERE e."Id" = @eventId
+    //         ORDER BY s.row_number, s.seat_number
+    //         """,
+    //         param: new { eventId = query.EventId },
+    //         splitOn: "id",
+    //         map: (e, s) =>
+    //         {
+    //             eventDto ??= e;
+    //             eventDto.Seats.Add(s);
+    //
+    //             return eventDto;
+    //         });
+    //
+    //     return eventDto;
+    // }
+
+    public async Task<GetEventDto?> HandleAsync(GetEventByIdRequest query, CancellationToken cancellationToken)
+    {
+        var connection = await _dbConnectionFactory.CreateConnectionAsync(cancellationToken);
+    
+        GetEventDto? eventDto = null;
+    
+        var events = await connection.QueryAsync<GetEventDto, AvailableSeatDto, GetEventDto>(
+            """
+            SELECT e."Id",
+                   e.venue_id,
+                   e."Name",
+                   e."Date",
+                   e."Info",
+                   e."type",
+                   e."EndDate",
+                   e."StartDate",
+                   e."Status",
+                   ed."Capacity",
+                   ed."Description",
+                   s."id" AS SeatId,
+                   s."venue_id",
+                   s."row_number",
+                   s."seat_number",
+                   rs IS NULL AS is_available
+            FROM events e 
+            JOIN events_details ed ON ed.event_id = e."Id" 
+            JOIN seats s ON e.venue_id = s.venue_id
+            LEFT JOIN reservation_seats rs ON s.id = rs.seat_id AND e."Id" = rs.event_id
+            WHERE e."Id" = @eventId
+            ORDER BY s.row_number, s.seat_number
+            """,
+            param: new { eventId = query.EventId },
+            splitOn: "SeatId",
+            map: (e, s) =>
+            {
+                eventDto ??= e;
+                eventDto.Seats.Add(s);
+    
+                return eventDto;
+            });
+    
+        return eventDto;
+    }
+}

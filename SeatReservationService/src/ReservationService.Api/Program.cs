@@ -22,6 +22,8 @@ builder.Services.AddScoped<IReadDbContext, ReservationServiceDbContext>(_ =>
     new ReservationServiceDbContext(builder.Configuration.GetConnectionString("ReservationServiceDb")!));
 
 builder.Services.AddSingleton<IDbConnectionFactory, NpgSqlConnectionFactory>();
+Dapper.DefaultTypeMap.MatchNamesWithUnderscores = true;
+
 builder.Services.AddScoped<ITransactionManager, TransactionManager>();
 
 // builder.Services.AddScoped<IVenuesRepository, NpgSqlVenuesRepository>();
@@ -37,6 +39,7 @@ builder.Services.AddScoped<UpdateVenueNameHandler>();
 builder.Services.AddScoped<ReserveHandler>();
 builder.Services.AddScoped<ReserveAdjacentSeatsHandler>();
 builder.Services.AddScoped<GetEventByIdHandler>();
+builder.Services.AddScoped<GetEventByIdHandlerDapper>();
 
 builder.Services.AddScoped<ISeeder, ReservationSeeder>();
 

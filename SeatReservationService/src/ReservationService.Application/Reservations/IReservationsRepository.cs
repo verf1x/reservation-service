@@ -11,7 +11,7 @@ public interface IReservationsRepository
 
     Task<bool> AnySeatsAlreadyReservedAsync(
         Guid eventId,
-        IEnumerable<SeatId> seatIds,
+        IEnumerable<Guid> seatIds,
         CancellationToken cancellationToken);
 
     Task<int> GetReservedSeatsCountAsync(
