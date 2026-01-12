@@ -11,16 +11,16 @@ namespace ReservationService.Api.Controllers;
 [Route("api/events")]
 public class EventsController : ControllerBase
 {
-    [HttpGet("/{eventId:guid}")]
-    public async Task<ActionResult<GetEventDto>> GetByIdAsync(
-        [FromRoute] Guid eventId,
-        [FromServices] GetEventByIdHandler handler,
-        CancellationToken cancellationToken)
-    {
-        var result = await handler.HandleAsync(new GetEventByIdRequest(eventId), cancellationToken);
-
-        return Ok(result);
-    }
+    // [HttpGet("/{eventId:guid}")]
+    // public async Task<ActionResult<GetEventDto>> GetByIdAsync(
+    //     [FromRoute] Guid eventId,
+    //     [FromServices] GetEventByIdHandler handler,
+    //     CancellationToken cancellationToken)
+    // {
+    //     var result = await handler.HandleAsync(new GetEventByIdRequest(eventId), cancellationToken);
+    //
+    //     return Ok(result);
+    // }
     
     [HttpGet("/{eventId:guid}/dapper")]
     public async Task<ActionResult<GetEventDto>> GetByIdDapperAsync(
@@ -32,4 +32,26 @@ public class EventsController : ControllerBase
 
         return Ok(result);
     }
+    
+    [HttpGet]
+    public async Task<ActionResult<GetEventsDto>> GetByIdAsync(
+        [FromQuery] GetEventsRequest request,
+        [FromServices] GetEventsHandler handler,
+        CancellationToken cancellationToken)
+    {
+        var events = await handler.HandleAsync(request, cancellationToken);
+
+        return Ok(events);
+    }
+    
+    // [HttpGet("/{eventId:guid}/dapper")]
+    // public async Task<ActionResult<GetEventDto>> GetByIdDapperAsync(
+    //     [FromRoute] Guid eventId,
+    //     [FromServices] GetEventByIdHandlerDapper handler,
+    //     CancellationToken cancellationToken)
+    // {
+    //     var result = await handler.HandleAsync(new GetEventByIdRequest(eventId), cancellationToken);
+    //
+    //     return Ok(result);
+    // }
 }
