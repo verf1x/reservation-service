@@ -77,7 +77,11 @@ public class GetEventByIdHandler
                         SeatNumber = s.SeatNumber,
                         VenueId = s.VenueId.Value,
                         IsAvailable = r == null
-                    }).ToList()
+                    }).ToList(),
+                TotalSeats = _readDbContext.SeatsRead.Count(s => s.VenueId == @event.VenueId),
+                ReservedSeats = _readDbContext.ReservationSeatsRead.Count(rs => rs.EventId == @event.Id),
+                AvailableSeats = _readDbContext.SeatsRead.Count(s => s.VenueId == @event.VenueId) -
+                                 _readDbContext.ReservationSeatsRead.Count(rs => rs.EventId == @event.Id),
             })
             .FirstOrDefaultAsync(cancellationToken);
     }
