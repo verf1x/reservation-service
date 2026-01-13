@@ -49,7 +49,7 @@ public class GetEventsHandler
         }
 
         eventsQuery = eventsQuery
-            .OrderBy(e => e.Date);
+            .OrderByDescending(e => e.Date);
 
         var totalCount = await eventsQuery.CountAsync(cancellationToken);
 
