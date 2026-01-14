@@ -1,5 +1,7 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using System.Linq.Expressions;
+using Microsoft.EntityFrameworkCore;
 using ReservationService.Contracts.Events;
+using ReservationService.Domain.Events;
 using ReservationService.Domain.Reservations;
 using ReservationService.Domain.Venues;
 
@@ -33,8 +35,8 @@ public class GetEventsHandler
         if (request.VenueId.HasValue)
             eventsQuery = eventsQuery.Where(e => e.VenueId == new VenueId(request.VenueId.Value));
 
-        if (!string.IsNullOrWhiteSpace(request.Status))
-            eventsQuery = eventsQuery.Where(e => e.Status.ToString().ToLower() == request.Status.ToLower());
+        if (request.Status.HasValue)
+            eventsQuery = eventsQuery.Where(e => (int)e.Status == request.Status.Value);
 
         if (request.MinAvailableSeats.HasValue)
         {
@@ -48,8 +50,19 @@ public class GetEventsHandler
                 request.MinAvailableSeats.Value);
         }
 
-        eventsQuery = eventsQuery
-            .OrderByDescending(e => e.Date);
+        Expression<Func<Event, object>> keySelector = request.SortBy!.ToLower() switch
+        {
+            "name" => e => e.Name,
+            "date" => e => e.Date,
+            "type" => e => e.Type,
+            "status" => e => e.Status,
+            "popularity" => e => CountPopularityPercentage(e),
+            _ => e => e.Date
+        };
+
+        eventsQuery = request.SortDirection!.Equals("desc", StringComparison.CurrentCultureIgnoreCase)
+            ? eventsQuery.OrderByDescending(keySelector)
+            : eventsQuery.OrderBy(keySelector);
 
         var totalCount = await eventsQuery.CountAsync(cancellationToken);
 
@@ -76,10 +89,19 @@ public class GetEventsHandler
                 AvailableSeats = _readDbContext.SeatsRead.Count(s => s.VenueId == e.VenueId) -
                                  _readDbContext.ReservationSeatsRead.Count(rs => rs.EventId == e.Id &&
                                      (rs.Reservation.Status == ReservationStatus.Confirmed ||
-                                      rs.Reservation.Status == ReservationStatus.Pending))
+                                      rs.Reservation.Status == ReservationStatus.Pending)),
+                PopularityPercentage = Math.Round(CountPopularityPercentage(e), 2)
             })
             .ToListAsync(cancellationToken);
 
         return new GetEventsDto(events, totalCount);
+    }
+
+    private double CountPopularityPercentage(Event e)
+    {
+        return (double)_readDbContext.ReservationSeatsRead.Count(rs =>
+            rs.EventId == e.Id &&
+            (rs.Reservation.Status == ReservationStatus.Confirmed ||
+             rs.Reservation.Status == ReservationStatus.Pending)) / _readDbContext.SeatsRead.Count(s => s.VenueId == e.VenueId) * 100;
     }
 }

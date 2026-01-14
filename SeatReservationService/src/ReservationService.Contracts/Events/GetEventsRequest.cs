@@ -5,9 +5,11 @@ public record GetEventsRequest(
     string? EventType,
     DateTime? DateFrom,
     DateTime? DateTo,
-    string? Status,
+    int? Status,
     Guid? VenueId,
     int? MinAvailableSeats, 
-    PaginationRequest Pagination);
+    PaginationRequest Pagination,
+    string? SortBy = "date",
+    string? SortDirection = "asc");
 
 public record PaginationRequest(int PageNumber = 1, int PageSize = 20);
