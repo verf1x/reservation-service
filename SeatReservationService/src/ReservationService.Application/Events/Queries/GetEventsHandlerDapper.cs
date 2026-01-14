@@ -28,10 +28,10 @@ public class GetEventsHandlerDapper
             parameters.Add("search", query.Search, DbType.String);
         }
 
-        if (!string.IsNullOrWhiteSpace(query.Status))
+        if (query.Status.HasValue)
         {
             conditions.Add("e.\"Status\" = @status");
-            parameters.Add("status", query.Status, DbType.String);
+            parameters.Add("status", query.Status, DbType.Int32);
         }
 
         if (!string.IsNullOrWhiteSpace(query.EventType))
@@ -78,45 +78,70 @@ public class GetEventsHandlerDapper
 
         var whereClause = conditions.Count > 0 ? "WHERE " + string.Join("\nAND ", conditions) : string.Empty;
 
+        var orderByField = query.SortBy?.ToLower() switch
+        {
+            "name" => "\"Name\"",
+            "date" => "\"Date\"",
+            "type" => "type",
+            "status" => "\"Status\"",
+            "popularity" => "popularity_percentage",
+            _ => "\"Date\""
+        };
+
+        var sortDirection = query.SortDirection?.Equals("desc", StringComparison.CurrentCultureIgnoreCase) == true
+            ? "DESC"
+            : "ASC";
+
+        var orderByClause = $"ORDER BY {orderByField} {sortDirection}";
+
         long? totalCount = null;
 
         var events = await connection.QueryAsync<EventDto, long, EventDto>(
             $"""
-             SELECT e."Id",
-                    e.venue_id,
-                    e."Name",
-                    e."Date",
-                    e."StartDate",
-                    e."EndDate",
-                    e."Info",
-                    e."type",
-                    e."Status",
-                    ed."Capacity",
-                    ed."Description",
-                    
-                    (SELECT count(*)
-                     FROM seats s
-                     WHERE s.venue_id = e.venue_id)                                AS TotalSeats,
-                 
-                    (SELECT count(*)
-                     FROM reservation_seats rs
-                              JOIN reservations r ON rs.reservation_id = r."Id"
-                     WHERE rs.event_id = e."Id"
-                       AND r."Status" IN (0, 1))                                   AS ReservedSeats,
-                 
-                    (SELECT count(*)
-                     FROM seats s
-                     WHERE s.venue_id = e.venue_id) - (SELECT count(*)
-                                                       FROM reservation_seats rs
-                                                                JOIN reservations r ON rs.reservation_id = r."Id"
-                                                       WHERE rs.event_id = e."Id"
-                                                         AND r."Status" IN (0, 1)) AS AvailableSeats,
-                 
-                     count(*) OVER ()                                              AS total_count
-             FROM events e
-                      JOIN events_details ed ON e."Id" = ed.event_id
-             {whereClause}
-             ORDER BY e."Date" DESC
+             WITH events_stats AS (SELECT e."Id",
+                                          e.venue_id,
+                                          e."Name",
+                                          e."Date",
+                                          e."StartDate",
+                                          e."EndDate",
+                                          e."Info",
+                                          e."type",
+                                          e."Status",
+                                          ed."Capacity",
+                                          ed."Description",
+
+                                          (SELECT count(*)
+                                           FROM seats s
+                                           WHERE s.venue_id = e.venue_id) AS TotalSeats,
+
+                                          (SELECT count(*)
+                                           FROM reservation_seats rs
+                                                    JOIN reservations r ON rs.reservation_id = r."Id"
+                                           WHERE rs.event_id = e."Id"
+                                             AND r."Status" IN (0, 1))    AS ReservedSeats,
+
+                                          count(*) OVER ()                AS total_count
+                                   FROM events e
+                                            JOIN events_details ed ON e."Id" = ed.event_id
+                                            {whereClause})
+             SELECT "Id",
+                    venue_id,
+                    "Name",
+                    "Date",
+                    "StartDate",
+                    "EndDate",
+                    "Status",
+                    type,
+                    "Info",
+                    "Capacity",
+                    "Description",
+                    TotalSeats,
+                    ReservedSeats,
+                    (TotalSeats - ReservedSeats)                        AS AvailableSeats,
+                    round(ReservedSeats::decimal / TotalSeats * 100, 2) AS popularity_percentage,
+                    total_count
+             FROM events_stats
+             {orderByClause}
              LIMIT @page_size OFFSET @offset
              """,
             splitOn: "total_count",
