@@ -1,5 +1,6 @@
 using ReservationService.Application;
 using ReservationService.Application.Database;
+using ReservationService.Application.Venues;
 using ReservationService.Infrastructure.Postgres;
 using ReservationService.Infrastructure.Postgres.Database;
 using ReservationService.Infrastructure.Postgres.Repositories;
@@ -18,6 +19,8 @@ builder.Services.AddScoped<IVenuesRepository, NpgSqlVenuesRepository>();
 // builder.Services.AddScoped<IVenuesRepository, EfCoreVenuesRepository>();
 
 builder.Services.AddScoped<CreateVenueHandler>();
+builder.Services.AddScoped<UpdateVenueNameHandler>();
+builder.Services.AddScoped<UpdateVenueSeatsHandler>();
 
 var app = builder.Build();
 

@@ -3,7 +3,7 @@ using ReservationService.Application.Database;
 using ReservationService.Domain;
 using ReservationService.Domain.Venues;
 
-namespace ReservationService.Application;
+namespace ReservationService.Application.Venues;
 
 public class CreateVenueHandler
 {

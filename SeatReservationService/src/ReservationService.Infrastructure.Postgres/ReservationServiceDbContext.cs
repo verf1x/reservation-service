@@ -15,6 +15,8 @@ public class ReservationServiceDbContext : DbContext
     }
 
     public DbSet<Venue> Venues => Set<Venue>();
+    
+    public DbSet<Seat> Seats => Set<Seat>();
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {

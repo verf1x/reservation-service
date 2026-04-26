@@ -3,6 +3,7 @@ using Dapper;
 using Microsoft.Extensions.Logging;
 using ReservationService.Application.Database;
 using ReservationService.Domain;
+using ReservationService.Domain.ValueObjects;
 using ReservationService.Domain.Venues;
 using ReservationService.Infrastructure.Postgres.Database;
 
@@ -19,6 +20,11 @@ public class NpgSqlVenuesRepository : IVenuesRepository
     {
         _connectionFactory = connectionFactory;
         _logger = logger;
+    }
+
+    public Task<Result<Venue, Error>> GetById(VenueId id, CancellationToken cancellationToken)
+    {
+        throw new NotImplementedException();
     }
 
     public async Task<Result<Guid, Error>> AddAsync(Venue venue, CancellationToken cancellationToken)
@@ -74,5 +80,56 @@ public class NpgSqlVenuesRepository : IVenuesRepository
             
             return Error.Failure("venue.insert", "Failed to insert venue" );
         }
+    }
+
+    public async Task<Result<Guid, Error>> UpdateVenueNameAsync(VenueId venueId, VenueName venueName, CancellationToken cancellationToken)
+    {
+        using var connection = await _connectionFactory.CreateConnectionAsync(cancellationToken);
+
+        using var transaction = connection.BeginTransaction();
+
+        try
+        {
+            const string updateNameSql = """
+                                         UPDATE venues
+                                         SET name = @Name
+                                         WHERE id = @Id
+                                         """;
+
+            var updateNameParams = new
+            {
+                Id = venueId.Value,
+                Name = venueName.Name
+            };
+            
+            await connection.ExecuteAsync(updateNameSql, updateNameParams);
+            
+            transaction.Commit();
+
+            return venueId.Value;
+        }
+        catch (Exception ex)
+        {
+            transaction.Rollback();
+            
+            _logger.LogError(ex, "Fail to update venue name");
+            
+            return Error.Failure("value_name.update", "Fail to update venue name");
+        }
+    }
+
+    public Task<UnitResult<Error>> AddSeatsToVenueAsync(IEnumerable<Seat> seats, CancellationToken cancellationToken)
+    {
+        throw new NotImplementedException();
+    }
+
+    public Task<UnitResult<Error>> DeleteSeatsByVenueAsync(VenueId venueId, CancellationToken cancellationToken)
+    {
+        throw new NotImplementedException();
+    }
+
+    public Task Save()
+    {
+        throw new NotImplementedException();
     }
 }

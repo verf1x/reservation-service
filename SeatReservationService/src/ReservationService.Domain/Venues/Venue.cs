@@ -7,7 +7,7 @@ public record VenueId(Guid Value);
 
 public class Venue
 {
-    private readonly List<Seat> _seats = [];
+    private List<Seat> _seats = [];
 
     private Venue(VenueId id, VenueName name, int seatsLimit)
     {
@@ -44,6 +44,8 @@ public class Venue
     {
         _seats.AddRange(seats);
     }
+
+    public void UpdateSeats(IEnumerable<Seat> seats) => _seats = seats.ToList();
     
     public void ExpandSeatsLimit(int newLimit)
         => SeatsLimit = newLimit;

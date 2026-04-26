@@ -18,6 +18,10 @@ public class SeatConfiguration : IEntityTypeConfiguration<Seat>
 
         builder.Property(v => v.RowNumber)
             .HasColumnName("row_number");
+        
+        builder.Property(v => v.VenueId)
+            .HasColumnName("venue_id")
+            .HasConversion(v => v.Value, id => new VenueId(id));
 
         builder.Property(v => v.SeatNumber)
             .HasColumnName("seat_number");
