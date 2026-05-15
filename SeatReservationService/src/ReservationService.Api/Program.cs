@@ -3,6 +3,7 @@ using ReservationService.Application.Database;
 using ReservationService.Application.Events;
 using ReservationService.Application.Events.Queries;
 using ReservationService.Application.Reservations;
+using ReservationService.Application.Reservations.Commands;
 using ReservationService.Application.Seats;
 using ReservationService.Application.Venues;
 using ReservationService.Infrastructure.Postgres;

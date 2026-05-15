@@ -46,7 +46,7 @@ public class ReserveHandler
         if (transactionScopeResult.IsFailure)
             return transactionScopeResult.Error;
 
-        using var transactionScope = transactionScopeResult.Value;
+        await using var transactionScope = transactionScopeResult.Value;
 
         // 2. Доступно ли мероприятие для бронирования? Проверить даты. Проверить статус.
 
@@ -55,7 +55,7 @@ public class ReserveHandler
         var (_, isFailure, @event, error) = await _eventsRepository.GetByIdWithLockAsync(eventId, cancellationToken);
         if (isFailure)
         {
-            transactionScope.Rollback();
+            await transactionScope.RollbackAsync(cancellationToken);
             return error;
         }
 
@@ -65,7 +65,7 @@ public class ReserveHandler
 
         if (!@event.IsAvailableForReservation(reservedSeatsCount + request.SeatIds.Count()))
         {
-            transactionScope.Rollback();
+            await transactionScope.RollbackAsync(cancellationToken);
             return Error.Failure("event.not.available", "Event is not available for reservation.");
         }
 
@@ -76,7 +76,7 @@ public class ReserveHandler
 
         if (seats.Any(seat => seat.VenueId != @event.VenueId) || seats.Count == 0)
         {
-            transactionScope.Rollback();
+            await transactionScope.RollbackAsync(cancellationToken);
             return Error.Conflict(
                 "seats.invalid",
                 "One or more seats are invalid for the event's venue.");
@@ -98,7 +98,7 @@ public class ReserveHandler
         var reservationResult = Reservation.Create(request.EventId, request.UserId, request.SeatIds);
         if (reservationResult.IsFailure)
         {
-            transactionScope.Rollback();
+            await transactionScope.RollbackAsync(cancellationToken);
             return reservationResult.Error;
         }
 
@@ -107,7 +107,7 @@ public class ReserveHandler
         var result = await _reservationsRepository.AddAsync(reservationResult.Value, cancellationToken);
         if (result.IsFailure)
         {
-            transactionScope.Rollback();
+            await transactionScope.RollbackAsync(cancellationToken);
             return result.Error;
         }
 
@@ -116,14 +116,14 @@ public class ReserveHandler
         var saveResult = await _transactionManager.SaveChangesAsync(cancellationToken);
         if (saveResult.IsFailure)
         {
-            transactionScope.Rollback();
+            await transactionScope.RollbackAsync(cancellationToken);
             return saveResult.Error;
         }
 
-        var commitedResult = transactionScope.Commit();
+        var commitedResult = await transactionScope.CommitAsync(cancellationToken);
         if (commitedResult.IsFailure)
         {
-            transactionScope.Rollback();
+            await transactionScope.RollbackAsync(cancellationToken);
             return commitedResult.Error;
         }
 

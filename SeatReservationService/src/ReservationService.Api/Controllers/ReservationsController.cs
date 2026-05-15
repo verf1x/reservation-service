@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using ReservationService.Application.Reservations;
+using ReservationService.Application.Reservations.Commands;
 using ReservationService.Contracts;
 using ReservationService.Contracts.Reservations;
 

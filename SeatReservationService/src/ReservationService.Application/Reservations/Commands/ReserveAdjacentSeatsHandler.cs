@@ -2,14 +2,13 @@
 using ReservationService.Application.Database;
 using ReservationService.Application.Events;
 using ReservationService.Application.Seats;
-using ReservationService.Contracts;
 using ReservationService.Contracts.Reservations;
 using ReservationService.Domain;
 using ReservationService.Domain.Events;
 using ReservationService.Domain.Reservations;
 using ReservationService.Domain.Venues;
 
-namespace ReservationService.Application.Reservations;
+namespace ReservationService.Application.Reservations.Commands;
 
 public class ReserveAdjacentSeatsHandler
 {
@@ -53,7 +52,7 @@ public class ReserveAdjacentSeatsHandler
         if (transactionResult.IsFailure)
             return transactionResult.Error;
 
-        using var transaction = transactionResult.Value;
+        await using var transaction = transactionResult.Value;
 
         var (_, isFailure, @event, error) = await _eventsRepository
             .GetByIdWithLockAsync(new EventId(request.EventId), cancellationToken);
@@ -107,7 +106,7 @@ public class ReserveAdjacentSeatsHandler
         if (addResult.IsFailure)
             return addResult.Error;
 
-        var commitResult = transaction.Commit();
+        var commitResult = await transaction.CommitAsync(cancellationToken);
 
         if (commitResult.IsFailure)
             return commitResult.Error;
